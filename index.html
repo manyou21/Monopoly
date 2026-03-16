@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <title>เกมเศรษฐี 2D (ภาษาไทย)</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand__title">เกมเศรษฐี 2D</div>
+        <div class="brand__sub">เล่นง่าย • ภาษาไทย • รองรับทุกอุปกรณ์</div>
+      </div>
+      <div class="topbar__actions">
+        <button id="btnNewGame" class="btn btn--danger" type="button" title="เริ่มเกมใหม่">เริ่มใหม่</button>
+        <button id="btnSave" class="btn" type="button" title="บันทึกเกมในเครื่อง">บันทึก</button>
+        <button id="btnLoad" class="btn" type="button" title="โหลดเกมที่บันทึกไว้">โหลด</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="boardWrap" aria-label="กระดานเกม">
+        <div class="boardHeader">
+          <div class="pill" id="pillTurn">ตา: -</div>
+          <div class="pill" id="pillDice">เต๋า: -</div>
+          <div class="pill" id="pillHint">แตะช่องเพื่อดูรายละเอียด</div>
+        </div>
+
+        <div id="board" class="board" role="grid" aria-label="กระดาน"></div>
+
+        <div class="boardFooter">
+          <button id="btnRoll" class="btn btn--primary btn--xl" type="button">ทอยเต๋า</button>
+          <button id="btnAction" class="btn btn--xl" type="button" disabled>การกระทำ</button>
+          <button id="btnEndTurn" class="btn btn--xl" type="button" disabled>จบตา</button>
+        </div>
+      </section>
+
+      <aside class="panel" aria-label="ข้อมูลเกม">
+        <section class="card">
+          <div class="card__title">ผู้เล่น</div>
+          <div id="players" class="players" aria-live="polite"></div>
+          <div class="setupRow">
+            <label class="field">
+              <span class="field__label">จำนวนผู้เล่น</span>
+              <select id="playerCount" class="select">
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+              </select>
+            </label>
+            <button id="btnStart" class="btn btn--primary" type="button">เริ่มเกม</button>
+          </div>
+          <div class="smallHint">
+            คีย์ลัด: <kbd>R</kbd> ทอยเต๋า • <kbd>E</kbd> จบตา • <kbd>B</kbd> ซื้อ/จ่าย • <kbd>N</kbd> เริ่มใหม่
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card__title">รายละเอียดช่อง</div>
+          <div id="tileDetails" class="tileDetails" aria-live="polite">
+            เลือกช่องบนกระดาน
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card__title">บันทึกเหตุการณ์</div>
+          <div id="log" class="log" role="log" aria-live="polite" aria-relevant="additions"></div>
+          <div class="logActions">
+            <button id="btnClearLog" class="btn btn--ghost" type="button">ล้างบันทึก</button>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <div>
+        โหมดออฟไลน์: เปิดไฟล์นี้ในเบราว์เซอร์ได้เลย • บันทึก/โหลดด้วยเครื่องของคุณ (LocalStorage)
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" aria-live="assertive" aria-atomic="true" hidden></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
